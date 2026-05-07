@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gizlilik Politikası – OyunGecesi: MasaOyunları</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0A0A12;
+      --card:    #12121E;
+      --border:  #1E1E30;
+      --accent:  #6366F1;
+      --text:    #F0F0FF;
+      --muted:   #6B7280;
+      --gold:    #F59E0B;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── Hero ─────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, #0A0A12 0%, #12103A 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 24px 56px;
+      text-align: center;
+    }
+    .hero-icon {
+      font-size: 64px;
+      display: block;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 24px #6366F155);
+    }
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    /* ── Layout ───────────────────────────────────────────── */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── Section ──────────────────────────────────────────── */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-icon {
+      font-size: 24px;
+      width: 48px;
+      height: 48px;
+      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent) 0%, #818CF8 100%);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .section h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .section p, .section li {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .section ul {
+      list-style: none;
+      padding: 0;
+    }
+    .section ul li {
+      padding: 6px 0 6px 22px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    .section ul li:last-child { border-bottom: none; }
+    .section ul li::before {
+      content: '›';
+      position: absolute;
+      left: 6px;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    /* ── Highlight box ────────────────────────────────────── */
+    .highlight {
+      background: var(--accent);
+      background: linear-gradient(135deg, #6366F118, #818CF808);
+      border: 1px solid var(--accent);
+      border-opacity: 0.3;
+      border-color: #6366F144;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 14px;
+      color: #C7D2FE;
+    }
+    .highlight strong { color: #A5B4FC; }
+
+    .no-data {
+      background: linear-gradient(135deg, #10B98118, #10B98108);
+      border-color: #10B98144;
+      color: #6EE7B7;
+    }
+    .no-data strong { color: #34D399; }
+
+    /* ── Third party ──────────────────────────────────────── */
+    .third-party-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .third-party-item:last-child { border-bottom: none; }
+    .tp-icon {
+      font-size: 20px;
+      width: 40px;
+      height: 40px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tp-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .tp-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tp-link {
+      font-size: 11px;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 4px;
+    }
+    .tp-link:hover { text-decoration: underline; }
+
+    /* ── Developers ───────────────────────────────────────── */
+    .dev-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .dev-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .dev-avatar {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .dev-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .dev-role {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* ── Contact ──────────────────────────────────────────── */
+    .contact-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .contact-link:hover { text-decoration: underline; }
+
+    /* ── Updated date ─────────────────────────────────────── */
+    .updated {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    footer span { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <!-- ── Hero ──────────────────────────────────────────────── -->
+  <div class="hero">
+    <span class="hero-icon">🎲</span>
+    <h1>OyunGecesi: <span>MasaOyunları</span></h1>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:6px">eski adıyla Arkadaş Oyunları</p>
+    <p>Bu gizlilik politikası, uygulamamızın hangi verileri topladığını, nasıl kullandığını ve kullanıcı haklarını açıklamaktadır.</p>
+    <span class="badge">GİZLİLİK POLİTİKASI</span>
+  </div>
+
+  <div class="container">
+
+    <!-- ── 1. Genel ─────────────────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">📋</div>
+        <h2>Genel Bakış</h2>
+      </div>
+      <p>
+        <strong style="color:var(--text)">OyunGecesi: MasaOyunları</strong>, arkadaş grupları için tasarlanmış eğlenceli bir parti oyunları uygulamasıdır.
+        Uygulama tamamen tek cihaz üzerinde çalışır; oyunlar için internet bağlantısı gerekmez ve kullanıcı hesabı oluşturma zorunluluğu yoktur.
+      </p>
+      <div class="highlight no-data" style="margin-top:16px">
+        <strong>✅ Kişisel veri toplamıyoruz.</strong> Ad, e-posta, telefon numarası veya herhangi bir kişisel tanımlayıcı bilgi toplanmaz.
+      </div>
+    </div>
+
+    <!-- ── 2. Toplanan Veriler ──────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🗄️</div>
+        <h2>Toplanan ve Saklanan Veriler</h2>
+      </div>
+      <p>Uygulama, yalnızca cihazınızda yerel olarak saklanan tercih verilerini kullanır:</p>
+      <ul>
+        <li><strong style="color:var(--text)">Tema tercihi</strong> — Seçtiğiniz uygulama teması cihazda saklanır.</li>
+        <li><strong style="color:var(--text)">Premium / Geliştirici durumu</strong> — Satın alma ve geliştirici modu aktivasyonu cihazda saklanır.</li>
+        <li><strong style="color:var(--text)">Oyun istatistikleri</strong> — Kaç oyun oynadığınız gibi yerel istatistikler cihazda tutulur.</li>
+        <li><strong style="color:var(--text)">Başarım verileri</strong> — Kazanılan başarımlar cihazda saklanır.</li>
+        <li><strong style="color:var(--text)">Günlük tema kilidi</strong> — Reklam izleyerek açılan temalar, günlük süre takibi için cihazda saklanır.</li>
+      </ul>
+      <div class="highlight">
+        <strong>📱 Tüm bu veriler yalnızca cihazınızda saklanır.</strong> Herhangi bir sunucuya gönderilmez, üçüncü taraflarla paylaşılmaz ve uygulamayı sildiğinizde cihazınızdan tamamen silinir.
+      </div>
+    </div>
+
+    <!-- ── 3. Üçüncü Taraf ──────────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🔗</div>
+        <h2>Üçüncü Taraf Hizmetler</h2>
+      </div>
+      <p style="margin-bottom:16px">Uygulama, yalnızca ücretsiz kullanıcılara reklam göstermek amacıyla aşağıdaki hizmeti kullanmaktadır:</p>
+
+      <div class="third-party-item">
+        <div class="tp-icon">📢</div>
+        <div>
+          <div class="tp-name">Google AdMob</div>
+          <div class="tp-desc">
+            Ücretsiz kullanıcılara banner ve ödüllü reklamlar sunmak için kullanılır. AdMob; cihaz tanımlayıcı, yaklaşık konum ve reklamla etkileşim verisi toplayabilir. Bu veriler Google'ın gizlilik politikası kapsamında işlenir.
+          </div>
+          <a class="tp-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">
+            Google Gizlilik Politikası →
+          </a>
+        </div>
+      </div>
+
+      <div class="third-party-item">
+        <div class="tp-icon">💳</div>
+        <div>
+          <div class="tp-name">Google Play Faturalandırma</div>
+          <div class="tp-desc">
+            Premium abonelik satın alımları Google Play altyapısı üzerinden işlenir. Ödeme bilgileri yalnızca Google tarafından işlenir; uygulamamız herhangi bir ödeme bilgisi görmez veya saklamaz.
+          </div>
+          <a class="tp-link" href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">
+            Google Play Hizmet Şartları →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 4. Çocuklar ──────────────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">👶</div>
+        <h2>Çocukların Gizliliği</h2>
+      </div>
+      <p>
+        OyunGecesi: MasaOyunları, 13 yaş altı çocuklara yönelik değildir. Bilerek 13 yaşın altındaki kullanıcılardan kişisel veri toplamıyoruz.
+        Eğer ebeveyn veya vasinin, çocuğunun uygulamamızı kullandığını ve veri paylaşımı konusunda endişeleri olduğunu öğrenmesi durumunda bizimle iletişime geçmesini rica ediyoruz.
+      </p>
+    </div>
+
+    <!-- ── 5. Haklarınız ────────────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🛡️</div>
+        <h2>Kullanıcı Hakları</h2>
+      </div>
+      <p style="margin-bottom:12px">Kullanıcı olarak aşağıdaki haklara sahipsiniz:</p>
+      <ul>
+        <li>Uygulamayı cihazınızdan kaldırarak tüm yerel verileri silebilirsiniz.</li>
+        <li>Android ayarlarından AdMob reklam kişiselleştirmesini devre dışı bırakabilirsiniz.</li>
+        <li>Google Hesabı ayarlarından reklam kimliğinizi sıfırlayabilirsiniz.</li>
+        <li>Herhangi bir konuda bizimle iletişime geçme hakkınız bulunmaktadır.</li>
+      </ul>
+    </div>
+
+    <!-- ── 6. Güvenlik ──────────────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🔒</div>
+        <h2>Güvenlik</h2>
+      </div>
+      <p>
+        Uygulama; sunucu, bulut veya harici veritabanı kullanmamaktadır. Tüm veriler cihazınızın yerel depolama alanında (AsyncStorage) tutulduğundan, veri ihlali riski minimumdur.
+        Cihazınızın PIN, şifre veya biyometrik kilidi, verilerinizi korumak için yeterlidir.
+      </p>
+    </div>
+
+    <!-- ── 7. Değişiklikler ──────────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">📝</div>
+        <h2>Politika Değişiklikleri</h2>
+      </div>
+      <p>
+        Bu gizlilik politikasını zaman zaman güncelleyebiliriz. Önemli değişiklikler olması halinde yeni politika bu sayfada yayımlanacaktır.
+        Uygulamayı kullanmaya devam etmeniz, güncellenmiş politikayı kabul ettiğiniz anlamına gelir.
+      </p>
+    </div>
+
+    <!-- ── 8. Geliştiriciler ─────────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">👨‍💻</div>
+        <h2>Geliştiriciler</h2>
+      </div>
+      <p style="margin-bottom:18px">OyunGecesi: MasaOyunları aşağıdaki kişiler tarafından geliştirilmiştir:</p>
+      <div class="dev-grid">
+        <div class="dev-card">
+          <div class="dev-avatar">🧑‍💻</div>
+          <div class="dev-name">Gökhan Rauf Yangel</div>
+          <div class="dev-role">Geliştirici</div>
+        </div>
+        <div class="dev-card">
+          <div class="dev-avatar">🧑‍💻</div>
+          <div class="dev-name">Cuma Erdem Eğe</div>
+          <div class="dev-role">Geliştirici</div>
+        </div>
+        <div class="dev-card">
+          <div class="dev-avatar">👩‍💻</div>
+          <div class="dev-name">İkra Nur Akgün</div>
+          <div class="dev-role">Geliştirici</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 9. İletişim ──────────────────────────────────────── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">✉️</div>
+        <h2>İletişim</h2>
+      </div>
+      <p>
+        Bu gizlilik politikası veya uygulamaya ilişkin sorularınız için bize ulaşabilirsiniz:
+      </p>
+      <div class="highlight" style="margin-top:14px; display:flex; flex-direction:column; gap:8px">
+        📧 <a class="contact-link" href="mailto:hegelerhan@gmail.com">hegelerhan@gmail.com</a>
+        📧 <a class="contact-link" href="mailto:hidrologdestek@gmail.com">hidrologdestek@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="updated">
+      Son güncelleme: Mayıs 2025
+    </div>
+
+  </div>
+
+  <!-- ── Footer ────────────────────────────────────────────── -->
+  <footer>
+    <span>🎲</span> OyunGecesi: MasaOyunları · Tüm hakları saklıdır
+  </footer>
+
+</body>
+</html>
